@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lila Bot - Terms of Service</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333; max-width: 800px; margin: 0 auto; padding: 20px; background-color: #f8fafc; position: relative; }
+        h1 { color: #5865F2; border-bottom: 2px solid #5865F2; padding-bottom: 10px; }
+        .section { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); margin-bottom: 20px; }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 10px; }
+        .back-link { display: inline-block; margin-bottom: 20px; color: #5865F2; text-decoration: none; font-weight: bold; }
+        .lang-btn { position: absolute; top: 20px; right: 20px; background: #e2e8f0; color: #334155; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <button class="lang-btn" onclick="toggleLang()">TH / EN</button>
+    <a href="index.html" class="back-link">← Home</a>
+
+    <div id="lang-en">
+        <h1>Terms of Service</h1>
+        <div class="section">
+            <p>By adding <strong>Lila Bot</strong> to your server, you agree to the following Terms of Service:</p>
+            <ul>
+                <li><strong>Scope of Service:</strong> Lila Bot is an automated tool designed to detect spam, suspicious links, and profanity based on specific developer-defined logic to help secure your community.</li>
+                <li><strong>Penalty Mechanism:</strong> The bot operates on a step-by-step warning system (accumulating 3 consecutive violations before issuing a temporary kick). This action is strictly taken to prevent spam messages from flooding other text channels and to minimize the moderation workload for server administrators.</li>
+                <li><strong>Limitation of Liability:</strong> This bot is provided as-is to assist with server moderation. The developer shall not be held liable for any damages or unintended consequences, including accidental user kicks or loss of text chat history, as the system does not store or support message backups.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div id="lang-th" style="display: none;">
+        <h1>ข้อกำหนดการให้บริการ (Terms of Service)</h1>
+        <div class="section">
+            <p>การนำ <strong>Lila Bot</strong> ไปใช้งานในเซิร์ฟเวอร์ของคุณ ถือว่าคุณได้ยอมรับข้อกำหนดการให้บริการดังต่อไปนี้:</p>
+            <ul>
+                <li><strong>ขอบเขตการทำงาน:</strong> Lila Bot เป็นแอปพลิเคชันระบบอัตโนมัติที่ช่วยตรวจจับสแปม ลิงก์ต้องสงสัย และคำหยาบตาม Logic ที่ผู้พัฒนาออกแบบไว้ โดยมีเป้าหมายเพื่อช่วยรักษาความปลอดภัยในชุมชนของคุณ</li>
+                <li><strong>กลไกการลงโทษ:</strong> บอทมีระบบการแจ้งเตือนและการลงโทษแบบเป็นลำดับขั้น (ดักความผิดสะสม 3 ครั้งติดกันก่อนดำเนินการเชิญออกชั่วคราว) ทั้งนี้เพื่อระงับการกระจายข้อความสแปมไปยังช่องแชทอื่นๆ และช่วยลดภาระของผู้ดูแลระบบในการตามลบข้อความหรือจัดการผู้ก่อกวน</li>
+                <li><strong>การจำกัดความรับผิดชอบ (Limitation of Liability):</strong> ระบบนี้ถูกสร้างขึ้นเพื่อสนับสนุนการดูแลเซิร์ฟเวอร์ ผู้พัฒนาจะไม่รับผิดชอบต่อความเสียหายใดๆ ที่อาจเกิดขึ้นจากการทำงานของบอท เช่น กรณีที่บอทเตะผู้ใช้ผิดพลาด หรือกรณีประวัติข้อความในห้องแชทสูญหาย เนื่องจากระบบไม่ได้มีการจัดทำฟังก์ชันกู้คืนประวัติข้อความย้อนหลังไว้ให้</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        let lang = urlParams.get('lang') || 'en'; // เปลี่ยนค่า default ใน URL query เป็น en
+        
+        function updateDisplay() {
+            if(lang === 'th') {
+                document.getElementById('lang-en').style.display = 'none';
+                document.getElementById('lang-th').style.display = 'block';
+            } else {
+                document.getElementById('lang-en').style.display = 'block';
+                document.getElementById('lang-th').style.display = 'none';
+            }
+        }
+        function toggleLang() {
+            lang = (lang === 'en') ? 'th' : 'en';
+            updateDisplay();
+        }
+        updateDisplay();
+    </script>
+</body>
+</html>
